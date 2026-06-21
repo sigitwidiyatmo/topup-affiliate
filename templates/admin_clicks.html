@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Clicks | TopUpMurah Admin</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .admin-header {
+            background: var(--darker);
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .admin-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .clicks-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .clicks-table th,
+        .clicks-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .clicks-table th {
+            background: var(--darker);
+            color: white;
+            font-weight: 500;
+        }
+        
+        .clicks-table tr:hover {
+            background: var(--card-hover);
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 2rem;
+        }
+        
+        .pagination a, .pagination span {
+            padding: 0.5rem 1rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            text-decoration: none;
+        }
+        
+        .pagination a:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .pagination .current {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .info-text {
+            color: var(--text-light);
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <header class="admin-header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fas fa-chart-line"></i>
+                    <span>TopUpMurah Admin</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="/admin">Dashboard</a></li>
+                    <li><a href="/admin/clicks">All Clicks</a></li>
+                    <li><a href="/">Website</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="admin-container">
+            <h1 style="color: white; margin-bottom: 1rem;">All Clicks</h1>
+            
+            <p class="info-text">Showing {{ total }} total clicks (page {{ page }} of {{ total_pages }})</p>
+            
+            <table class="clicks-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Game</th>
+                        <th>Item</th>
+                        <th>Platform</th>
+                        <th>Price</th>
+                        <th>User ID</th>
+                        <th>Zone ID</th>
+                        <th>IP Address</th>
+                        <th>Timestamp</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for click in clicks %}
+                    <tr>
+                        <td>{{ click.id }}</td>
+                        <td>{{ click.game }}</td>
+                        <td>{{ click.item_name }}</td>
+                        <td>{{ click.platform }}</td>
+                        <td>{{ click.price }}</td>
+                        <td>{{ click.user_id }}</td>
+                        <td>{{ click.zone_id }}</td>
+                        <td>{{ click.ip_address }}</td>
+                        <td>{{ click.timestamp }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            
+            {% if total_pages > 1 %}
+            <div class="pagination">
+                {% if page > 1 %}
+                <a href="/admin/clicks?page={{ page - 1 }}">Previous</a>
+                {% endif %}
+                
+                {% for p in range(1, total_pages + 1) %}
+                {% if p == page %}
+                <span class="current">{{ p }}</span>
+                {% else %}
+                <a href="/admin/clicks?page={{ p }}">{{ p }}</a>
+                {% endif %}
+                {% endfor %}
+                
+                {% if page < total_pages %}
+                <a href="/admin/clicks?page={{ page + 1 }}">Next</a>
+                {% endif %}
+            </div>
+            {% endif %}
+        </div>
+    </main>
+</body>
+</html>
